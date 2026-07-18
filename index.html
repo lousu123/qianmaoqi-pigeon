@@ -2,931 +2,1327 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>乾茂起鸽子馆 · 双店联动全案运营方案</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
-  
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  
-  :root {
-    --gold: #D4A853;
-    --gold-light: #F0D68A;
-    --red: #8B1A1A;
-    --red-dark: #5C0E0E;
-    --brown: #3C2415;
-    --cream: #FFF8EE;
-    --dark: #1A0E0A;
-    --text: #2C1810;
-    --text-light: #7A5A4A;
-    --bg-section: #FDF6ED;
-    --shadow: 0 4px 20px rgba(0,0,0,0.08);
-  }
-  
-  body {
-    font-family: 'Noto Sans SC', sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    overflow-x: hidden;
-  }
-  
-  /* ===== HERO ===== */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 40%, #A02020 100%);
-    overflow: hidden;
-  }
-  
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: 
-      radial-gradient(ellipse at 20% 50%, rgba(212,168,83,0.15) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 30%, rgba(240,214,138,0.1) 0%, transparent 50%);
-  }
-  
-  /* 鸽子剪影装饰 */
-  .pigeon-deco {
-    position: absolute;
-    opacity: 0.06;
-    font-size: 300px;
-    color: var(--gold-light);
-    pointer-events: none;
-  }
-  .pigeon-deco-1 { top: 5%; left: 5%; transform: rotate(-15deg); }
-  .pigeon-deco-2 { bottom: 10%; right: 5%; transform: rotate(25deg) scaleX(-1); }
-  .pigeon-deco-3 { top: 40%; right: 15%; font-size: 180px; opacity: 0.04; }
-  
-  /* 金色粒子 */
-  .particles {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .particle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: var(--gold);
-    border-radius: 50%;
-    animation: float 6s infinite;
-    opacity: 0.3;
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
-    50% { transform: translateY(-100px) scale(1.5); opacity: 0.8; }
-  }
-  
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding: 40px 20px;
-    max-width: 800px;
-  }
-  
-  .hero-badge {
-    display: inline-block;
-    background: rgba(212,168,83,0.2);
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    padding: 8px 24px;
-    border-radius: 50px;
-    font-size: 14px;
-    letter-spacing: 4px;
-    margin-bottom: 30px;
-  }
-  
-  .hero-title {
-    font-family: 'Noto Serif SC', serif;
-    font-size: clamp(42px, 8vw, 80px);
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.2;
-    margin-bottom: 16px;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
-  }
-  .hero-title .gold { color: var(--gold); }
-  
-  .hero-sub {
-    font-size: clamp(16px, 2.5vw, 24px);
-    color: rgba(255,255,255,0.8);
-    font-weight: 300;
-    letter-spacing: 6px;
-    margin-bottom: 12px;
-  }
-  
-  .hero-line {
-    width: 80px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 20px auto;
-  }
-  
-  .hero-desc {
-    font-size: 16px;
-    color: rgba(255,255,255,0.6);
-    line-height: 1.8;
-    max-width: 600px;
-    margin: 0 auto 40px;
-  }
-  
-  .scroll-indicator {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: rgba(255,255,255,0.4);
-    font-size: 12px;
-    letter-spacing: 2px;
-    animation: bounce 2s infinite;
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(10px); }
-  }
-  
-  /* ===== NAV ===== */
-  .nav-bar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255,248,238,0.95);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(212,168,83,0.2);
-    padding: 0 20px;
-  }
-  .nav-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    gap: 8px;
-    padding: 12px 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .nav-inner::-webkit-scrollbar { display: none; }
-  .nav-link {
-    flex-shrink: 0;
-    padding: 6px 16px;
-    font-size: 13px;
-    color: var(--text-light);
-    text-decoration: none;
-    border-radius: 20px;
-    transition: all 0.3s;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .nav-link:hover, .nav-link.active {
-    background: var(--red);
-    color: #fff;
-  }
-  
-  /* ===== SECTIONS ===== */
-  section { padding: 80px 20px; }
-  .section-inner { max-width: 1000px; margin: 0 auto; }
-  
-  .section-label {
-    font-size: 12px;
-    letter-spacing: 4px;
-    color: var(--gold);
-    font-weight: 500;
-    margin-bottom: 8px;
-  }
-  
-  .section-title {
-    font-family: 'Noto Serif SC', serif;
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 700;
-    color: var(--red-dark);
-    margin-bottom: 20px;
-  }
-  
-  .section-desc {
-    font-size: 15px;
-    color: var(--text-light);
-    line-height: 1.8;
-    margin-bottom: 40px;
-  }
-  
-  /* ===== CARDS ===== */
-  .card-grid {
-    display: grid;
-    gap: 24px;
-  }
-  .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-  .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .card-grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  
-  .card {
-    background: #fff;
-    border-radius: 16px;
-    padding: 32px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(212,168,83,0.1);
-    transition: all 0.3s;
-  }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
-  
-  .card-icon {
-    font-size: 36px;
-    margin-bottom: 16px;
-  }
-  .card h3 {
-    font-size: 18px;
-    color: var(--red-dark);
-    margin-bottom: 10px;
-    font-family: 'Noto Serif SC', serif;
-  }
-  .card p {
-    font-size: 14px;
-    color: var(--text-light);
-    line-height: 1.7;
-  }
-  
-  /* ===== STORE COMPARISON ===== */
-  .store-compare {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    margin-bottom: 40px;
-  }
-  
-  .store-card {
-    background: #fff;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(212,168,83,0.15);
-  }
-  .store-card-header {
-    padding: 30px;
-    text-align: center;
-    color: #fff;
-  }
-  .store-card-header.old { background: linear-gradient(135deg, #8B1A1A, #5C0E0E); }
-  .store-card-header.new { background: linear-gradient(135deg, #D4A853, #B8860B); }
-  
-  .store-card-header h3 {
-    font-family: 'Noto Serif SC', serif;
-    font-size: 22px;
-    margin-bottom: 6px;
-  }
-  .store-card-header .tag {
-    display: inline-block;
-    font-size: 12px;
-    padding: 3px 12px;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.2);
-    margin-top: 8px;
-  }
-  .store-card-body {
-    padding: 24px;
-  }
-  .store-info-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    font-size: 14px;
-  }
-  .store-info-item:last-child { border: none; }
-  .store-info-item .label { color: var(--text-light); }
-  .store-info-item .value { font-weight: 500; color: var(--text); }
-  
-  /* ===== HIGHLIGHT BOX ===== */
-  .highlight-box {
-    background: linear-gradient(135deg, rgba(139,26,26,0.05), rgba(212,168,83,0.08));
-    border: 1px solid rgba(212,168,83,0.3);
-    border-radius: 16px;
-    padding: 32px;
-    margin: 30px 0;
-  }
-  .highlight-box h4 {
-    color: var(--red);
-    font-family: 'Noto Serif SC', serif;
-    font-size: 18px;
-    margin-bottom: 12px;
-  }
-  .highlight-box ul {
-    list-style: none;
-    padding: 0;
-  }
-  .highlight-box ul li {
-    padding: 8px 0 8px 24px;
-    position: relative;
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--text);
-  }
-  .highlight-box ul li::before {
-    content: '✦';
-    position: absolute;
-    left: 0;
-    color: var(--gold);
-  }
-  
-  /* ===== STRATEGY STEPS ===== */
-  .strategy-steps { counter-reset: step; }
-  .strategy-step {
-    position: relative;
-    padding: 30px 30px 30px 80px;
-    margin-bottom: 20px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(212,168,83,0.1);
-  }
-  .strategy-step::before {
-    counter-increment: step;
-    content: counter(step);
-    position: absolute;
-    left: 24px;
-    top: 30px;
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, var(--red), var(--red-dark));
-    color: var(--gold);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 18px;
-    font-family: 'Noto Serif SC', serif;
-  }
-  .strategy-step h3 {
-    font-family: 'Noto Serif SC', serif;
-    font-size: 18px;
-    color: var(--red-dark);
-    margin-bottom: 8px;
-  }
-  .strategy-step p {
-    font-size: 14px;
-    color: var(--text-light);
-    line-height: 1.8;
-  }
-  
-  /* ===== TABLE ===== */
-  .plan-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: #fff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    margin: 30px 0;
-  }
-  .plan-table thead {
-    background: linear-gradient(135deg, var(--red), var(--red-dark));
-    color: #fff;
-  }
-  .plan-table th {
-    padding: 16px 20px;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: left;
-    letter-spacing: 1px;
-  }
-  .plan-table td {
-    padding: 14px 20px;
-    font-size: 14px;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  .plan-table tbody tr:hover { background: rgba(212,168,83,0.05); }
-  .plan-table tbody tr:last-child td { border: none; }
-  
-  /* ===== PRICE TAG ===== */
-  .price-tag {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    color: var(--red-dark);
-    padding: 4px 14px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 14px;
-  }
-  
-  /* ===== DIVIDER ===== */
-  .section-divider {
-    width: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold), var(--red));
-    border-radius: 3px;
-    margin: 0 auto 20px;
-  }
-  
-  /* ===== FOOTER ===== */
-  footer {
-    background: var(--dark);
-    color: rgba(255,255,255,0.5);
-    text-align: center;
-    padding: 40px 20px;
-    font-size: 14px;
-    letter-spacing: 2px;
-  }
-  footer .signature {
-    font-family: 'Noto Serif SC', serif;
-    color: var(--gold);
-    font-size: 18px;
-    margin-bottom: 10px;
-    letter-spacing: 4px;
-  }
-  
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 768px) {
-    section { padding: 50px 16px; }
-    .card { padding: 24px; }
-    .card-grid-2, .card-grid-3, .card-grid-4 { grid-template-columns: 1fr; }
-    .store-compare { grid-template-columns: 1fr; }
-    .strategy-step { padding: 24px 24px 24px 70px; }
-    .strategy-step::before { left: 20px; top: 24px; width: 35px; height: 35px; font-size: 16px; }
-    .plan-table { font-size: 13px; }
-    .plan-table th, .plan-table td { padding: 12px 14px; }
-  }
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --amber: #C8913E;
+  --amber-light: #E8C88A;
+  --amber-dark: #8B6914;
+  --brown: #4A3520;
+  --brown-light: #6B4F32;
+  --cream: #FFF8F0;
+  --cream-dark: #F5EDE0;
+  --gold: #D4A84B;
+  --gold-light: #F0D48A;
+  --warm-bg: #FDF6EE;
+  --deep: #2C1810;
+  --text: #3C2A1E;
+  --text-light: #7A6B5A;
+  --white: #FFFFFF;
+  --shadow: rgba(74, 53, 32, 0.12);
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--deep) 0%, var(--brown) 40%, var(--brown-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatParticle 6s infinite;
+}
+
+@keyframes floatParticle {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 25%; animation-delay: 0.8s; width: 6px; height: 6px; }
+.particle:nth-child(3) { left: 40%; animation-delay: 1.6s; }
+.particle:nth-child(4) { left: 55%; animation-delay: 2.4s; width: 3px; height: 3px; }
+.particle:nth-child(5) { left: 70%; animation-delay: 3.2s; }
+.particle:nth-child(6) { left: 85%; animation-delay: 4s; width: 5px; height: 5px; }
+.particle:nth-child(7) { left: 50%; animation-delay: 5s; }
+.particle:nth-child(8) { left: 15%; animation-delay: 1.2s; width: 3px; height: 3px; }
+.particle:nth-child(9) { left: 65%; animation-delay: 2s; }
+.particle:nth-child(10) { left: 35%; animation-delay: 3.5s; width: 5px; height: 5px; }
+
+.hero-content {
+  text-align: center;
+  z-index: 1;
+  padding: 2rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(200, 145, 62, 0.2);
+  border: 1px solid var(--amber);
+  color: var(--amber-light);
+  padding: 0.4rem 1.6rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 900;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+  line-height: 1.2;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  color: var(--amber-light);
+  margin-bottom: 0.5rem;
+  font-weight: 300;
+  letter-spacing: 6px;
+}
+
+.hero-master {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--amber), var(--gold));
+  color: var(--deep);
+  padding: 0.3rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.hero-tagline {
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--amber-light);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  animation: bounce 2s infinite;
+  cursor: pointer;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ===== NAV ===== */
+.floating-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(44, 24, 16, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(200, 145, 62, 0.2);
+  padding: 0 2rem;
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.nav-brand {
+  font-family: 'Noto Serif SC', serif;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--cream-dark);
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+  background: rgba(200, 145, 62, 0.1);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ===== SECTION ===== */
+.section {
+  padding: 5rem 0;
+  position: relative;
+}
+
+.section-alt {
+  background: var(--cream-dark);
+}
+
+.section-dark {
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.section-dark .section-intro { color: var(--amber-light); }
+.section-dark .section-title { color: var(--cream); }
+.section-dark .section-desc { color: rgba(255,248,240,0.8); }
+
+.section-intro {
+  font-family: 'Noto Serif SC', serif;
+  color: var(--amber);
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.section-desc {
+  color: var(--text-light);
+  font-size: 1rem;
+  max-width: 700px;
+  margin-bottom: 3rem;
+  line-height: 1.8;
+}
+
+/* ===== DIVIDER ===== */
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--gold));
+  margin-bottom: 1.5rem;
+  border-radius: 2px;
+}
+
+/* ===== DATA ROW ===== */
+.data-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.data-card {
+  background: var(--white);
+  border: 1px solid rgba(200, 145, 62, 0.15);
+  border-radius: 16px;
+  padding: 2rem 1.2rem;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.data-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--shadow);
+}
+
+.data-card .num {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--amber);
+  line-height: 1;
+}
+
+.data-card .label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-top: 0.5rem;
+}
+
+.data-card .sub {
+  font-size: 0.75rem;
+  color: var(--amber);
+  margin-top: 0.3rem;
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+  background: var(--white);
+  border: 1px solid rgba(200, 145, 62, 0.12);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-box-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.info-box-title .icon { font-size: 1.4rem; }
+
+.info-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-box li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(200, 145, 62, 0.08);
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.info-box li:last-child { border-bottom: none; }
+
+.info-box li::before {
+  content: "◆";
+  color: var(--amber);
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  margin-top: 0.3rem;
+}
+
+/* ===== CARD GRID ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid rgba(200, 145, 62, 0.12);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--shadow);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 0.8rem;
+}
+
+.card p, .card li {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card li {
+  padding: 0.4rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.card li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--amber);
+  font-size: 0.7rem;
+}
+
+/* ===== STRATEGY SECTIONS ===== */
+.strategy-block {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid var(--amber);
+}
+
+.strategy-block h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin-bottom: 0.8rem;
+}
+
+.strategy-block p, .strategy-block li {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+.strategy-block ul { list-style: none; padding: 0; margin-top: 0.5rem; }
+.strategy-block li {
+  padding: 0.3rem 0 0.3rem 1.4rem;
+  position: relative;
+}
+.strategy-block li::before {
+  content: "●";
+  position: absolute;
+  left: 0;
+  color: var(--amber);
+  font-size: 0.6rem;
+}
+
+/* ===== TAG ===== */
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-right: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.tag-amber { background: rgba(200,145,62,0.12); color: var(--amber); }
+.tag-gold { background: rgba(212,168,75,0.12); color: var(--gold); }
+.tag-green { background: rgba(74,180,120,0.12); color: #4ab478; }
+.tag-blue { background: rgba(60,130,200,0.12); color: #3c82c8; }
+.tag-red { background: rgba(200,80,60,0.12); color: #c8503c; }
+
+/* ===== TIMELINE ===== */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--amber), var(--gold-light), var(--amber));
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.7rem;
+  top: 2rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--amber);
+}
+
+.timeline-item .phase {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.85rem;
+  color: var(--amber);
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.timeline-item h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin: 0.3rem 0 0.5rem;
+}
+
+.timeline-item p, .timeline-item li {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ===== FEATURE COMPARE ===== */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 640px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+
+.compare-card {
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.compare-card.store-a {
+  background: linear-gradient(135deg, rgba(200,145,62,0.08), rgba(200,145,62,0.02));
+  border: 1px solid rgba(200,145,62,0.2);
+}
+
+.compare-card.store-b {
+  background: linear-gradient(135deg, rgba(212,168,75,0.08), rgba(212,168,75,0.02));
+  border: 1px solid rgba(212,168,75,0.2);
+}
+
+.compare-card .store-label {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.compare-card.store-a .store-label { color: var(--amber); }
+.compare-card.store-b .store-label { color: var(--gold); }
+
+.compare-card .store-sub {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.compare-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.compare-card li {
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  display: flex;
+  gap: 0.6rem;
+}
+
+.compare-card li::before {
+  content: "✓";
+  color: var(--amber);
+  font-weight: 700;
+}
+
+/* ===== HIGHLIGHT BOX ===== */
+.highlight-box {
+  background: linear-gradient(135deg, var(--brown), var(--brown-light));
+  border-radius: 16px;
+  padding: 2.5rem;
+  color: var(--cream);
+  margin: 2rem 0;
+}
+
+.highlight-box h3 {
+  font-family: 'Noto Serif SC', serif;
+  color: var(--gold);
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.highlight-box p, .highlight-box li {
+  color: rgba(255,248,240,0.85);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.highlight-box ul { list-style: none; padding: 0; margin-top: 0.5rem; }
+.highlight-box li {
+  padding: 0.3rem 0 0.3rem 1.4rem;
+  position: relative;
+}
+.highlight-box li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+/* ===== PRICE TABLE ===== */
+.price-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.price-table th {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.price-table td {
+  padding: 0.9rem 1.2rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(200,145,62,0.08);
+  background: var(--white);
+}
+
+.price-table tr:last-child td { border-bottom: none; }
+
+.price-table .highlight-row td {
+  background: rgba(200,145,62,0.06);
+}
+
+.price-table .price {
+  font-weight: 700;
+  color: var(--amber);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--deep);
+  color: rgba(255,248,240,0.6);
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.85rem;
+}
+
+.footer strong {
+  color: var(--gold);
+  font-family: 'Noto Serif SC', serif;
+}
+
+/* ===== MISC ===== */
+.mt-2 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 2rem; }
+.text-center { text-align: center; }
+
+.quote {
+  font-family: 'Noto Serif SC', serif;
+  font-style: italic;
+  color: var(--amber);
+  font-size: 1.1rem;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--amber);
+  margin: 1.5rem 0;
+  background: rgba(200,145,62,0.04);
+  border-radius: 0 12px 12px 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .section { padding: 3rem 0; }
+  .info-box, .strategy-block { padding: 1.5rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .nav-links a { font-size: 0.72rem; padding: 0.3rem 0.5rem; }
+}
 </style>
 </head>
 <body>
 
 <!-- ===== HERO ===== -->
 <section class="hero">
-  <div class="pigeon-deco pigeon-deco-1">🕊️</div>
-  <div class="pigeon-deco pigeon-deco-2">🕊️</div>
-  <div class="pigeon-deco pigeon-deco-3">🕊️</div>
-  
-  <div class="particles">
-    <div class="particle" style="top:20%;left:10%;animation-delay:0s"></div>
-    <div class="particle" style="top:60%;left:20%;animation-delay:1s"></div>
-    <div class="particle" style="top:30%;left:50%;animation-delay:2s"></div>
-    <div class="particle" style="top:70%;left:70%;animation-delay:3s"></div>
-    <div class="particle" style="top:40%;left:85%;animation-delay:0.5s"></div>
-    <div class="particle" style="top:80%;left:40%;animation-delay:1.5s"></div>
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
   </div>
-  
   <div class="hero-content">
-    <div class="hero-badge">🍗 中国烹饪大师 · 土老茂</div>
-    <div class="hero-sub">乾茂起鸽子馆</div>
-    <h1 class="hero-title">老店 · <span class="gold">新店</span> 双店联动</h1>
-    <h1 class="hero-title" style="font-size:clamp(28px,5vw,52px);margin-top:-8px">全案运营方案</h1>
-    <div class="hero-line"></div>
-    <p class="hero-desc">
-      总店 4.4⭐口碑背书 · 二店 600㎡+旗舰升级 · 双店会员打通<br>
-      美团智能版收银系统 · 抖音IP"土老茂"全域赋能
-    </p>
+    <div class="hero-badge">双店联动 · 全案运营</div>
+    <div class="hero-sub">中国烹饪大师 · 土老茂匠心出品</div>
+    <h1 class="hero-title">乾茂起<em>鸽子馆</em></h1>
+    <div class="hero-master">🐦 一鸽胜九鸡 · 两店通武清</div>
+    <p class="hero-tagline">老店·泉州路4.4⭐ &nbsp;│&nbsp; 新店·熙和园600㎡+</p>
+    <div class="hero-scroll">▼ 向下滚动</div>
   </div>
-  
-  <div class="scroll-indicator">↓ 向下滚动</div>
 </section>
 
-<!-- ===== NAV ===== -->
-<nav class="nav-bar">
+<!-- ===== FLOATING NAV ===== -->
+<nav class="floating-nav">
   <div class="nav-inner">
-    <a class="nav-link active" href="#overview">📋 项目概况</a>
-    <a class="nav-link" href="#dual">🏪 双店定位</a>
-    <a class="nav-link" href="#member">💳 会员打通</a>
-    <a class="nav-link" href="#online">🌐 线上运营</a>
-    <a class="nav-link" href="#opening">🎉 开业活动</a>
-    <a class="nav-link" href="#douyin">📱 抖音策略</a>
-    <a class="nav-link" href="#schedule">📅 执行排期</a>
-    <a class="nav-link" href="#budget">💰 预算预估</a>
+    <div class="nav-brand">乾茂起 · 双店方案</div>
+    <div class="nav-links">
+      <a href="#overview">概览</a>
+      <a href="#dual">双店定位</a>
+      <a href="#member">会员打通</a>
+      <a href="#pos">收银系统</a>
+      <a href="#douyin">抖音IP</a>
+      <a href="#menu">产品策略</a>
+      <a href="#plan">执行节奏</a>
+      <a href="#budget">预算</a>
+    </div>
   </div>
 </nav>
 
-<!-- ===== 项目概况 ===== -->
-<section id="overview" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-label">01 · PROJECT OVERVIEW</div>
-    <h2 class="section-title">项目概况</h2>
-    <p class="section-desc">乾茂起鸽子馆，由"中国烹饪大师"土老茂主理，深耕武清鸽子品类多年，总店以招牌鸽子菜收获4.4星好评。现于熙和园开设二店，定位旗舰升级，双店协同打造武清鸽子美食地标。</p>
-    
-    <div class="store-compare">
-      <div class="store-card">
-        <div class="store-card-header old">
-          <h3>🏛️ 总店 · 泉州路店</h3>
-          <div class="tag">⭐⭐⭐⭐ 4.4 星 · ¥90/人</div>
-        </div>
-        <div class="store-card-body">
-          <div class="store-info-item"><span class="label">📍 地址</span><span class="value">前进道辅路与泉州路交叉口东200米</span></div>
-          <div class="store-info-item"><span class="label">📊 评分</span><span class="value">4.4 ⭐ · 口碑老店</span></div>
-          <div class="store-info-item"><span class="label">💰 人均</span><span class="value">¥90</span></div>
-          <div class="store-info-item"><span class="label">🏷️ 品类</span><span class="value">特色菜 · 鸽子馆</span></div>
-          <div class="store-info-item"><span class="label">💳 收银系统</span><span class="value">✅ 美团智能版</span></div>
-          <div class="store-info-item"><span class="label">👨‍🍳 主理人</span><span class="value">中国烹饪大师 · 土老茂</span></div>
-        </div>
+<!-- ===== 品牌概览 ===== -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-intro">✦ 01 · 品牌诊断</div>
+    <h2 class="section-title">乾茂起 · 现状与机遇</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      中国烹饪大师"土老茂"主理，总店4.4⭐高口碑，以鸽子为核心品类。
+      新店筹备期，双店相距仅4-5公里（驾车10-15分钟），具备"同城双店"天然优势。
+    </p>
+
+    <div class="data-row">
+      <div class="data-card">
+        <div class="num">4.4</div>
+        <div class="label">总店评分 ⭐</div>
+        <div class="sub">泉州路店 · 高口碑</div>
       </div>
-      
-      <div class="store-card">
-        <div class="store-card-header new">
-          <h3>🆕 二店 · 熙和园店</h3>
-          <div class="tag">🔥 筹备期 · 即将开业</div>
-        </div>
-        <div class="store-card-body">
-          <div class="store-info-item"><span class="label">📍 地址</span><span class="value">东蒲洼街道熙和园底商</span></div>
-          <div class="store-info-item"><span class="label">📐 面积</span><span class="value">两层 · 600㎡+</span></div>
-          <div class="store-info-item"><span class="label">💰 人均</span><span class="value">¥90（参考总店）</span></div>
-          <div class="store-info-item"><span class="label">🏗️ 状态</span><span class="value">刚开工装修</span></div>
-          <div class="store-info-item"><span class="label">📏 距总店</span><span class="value">约3-5公里（同城武清）</span></div>
-          <div class="store-info-item"><span class="label">💳 收银系统</span><span class="value">🔄 筹备接入美团智能版</span></div>
-        </div>
+      <div class="data-card">
+        <div class="num">¥90</div>
+        <div class="label">人均消费</div>
+        <div class="sub">私房菜·鸽子馆</div>
+      </div>
+      <div class="data-card">
+        <div class="num">600㎡+</div>
+        <div class="label">新店面积</div>
+        <div class="sub">熙和园·两层</div>
+      </div>
+      <div class="data-card">
+        <div class="num">4-5km</div>
+        <div class="label">两店距离</div>
+        <div class="sub">驾车10-15分钟</div>
+      </div>
+      <div class="data-card">
+        <div class="num">✅</div>
+        <div class="label">总店已有</div>
+        <div class="sub">美团智能版收银</div>
       </div>
     </div>
-    
+
+    <div class="compare-grid">
+      <div class="compare-card store-a">
+        <div class="store-label">🏠 总店 · 泉州路店</div>
+        <div class="store-sub">武清老城区 · 成熟运营中</div>
+        <ul>
+          <li>⭐ 大众点评 4.4 高分</li>
+          <li>已用美团智能版收银系统</li>
+          <li>有稳定老客/熟客群</li>
+          <li>老板抖音IP已初步建立</li>
+          <li>定位：口碑旗舰 · 品牌根据地</li>
+        </ul>
+      </div>
+      <div class="compare-card store-b">
+        <div class="store-label">🏗️ 二店 · 熙和园店</div>
+        <div class="store-sub">武清东蒲洼 · 刚开工装修</div>
+        <ul>
+          <li>两层楼 · 600㎡ 以上</li>
+          <li>全新空间，可做高端包房</li>
+          <li>新店开业0客源基础</li>
+          <li>需从总店导流+新客开拓</li>
+          <li>定位：规模旗舰 · 商务宴请</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="highlight-box">
-      <h4>🎯 核心战略</h4>
-      <ul>
-        <li><strong>老店带新店</strong> — 总店4.4⭐口碑为二店做信任背书，通过美团收银双店会员体系实现客流互导</li>
-        <li><strong>双店差异互补</strong> — 总店=经典老味道（接地气），二店=升级体验店（环境+商务宴请+包房）</li>
-        <li><strong>IP全域赋能</strong> — "中国烹饪大师·土老茂"抖音人设，老店故事+二店新貌，持续输出内容</li>
-        <li><strong>美团收银双店管理</strong> — 一套系统管两店，会员通、库存通、数据通、营销通</li>
-      </ul>
+      <h3>💡 核心策略：一店两翼 · 三通一闭环</h3>
+      <p><strong>一店两翼：</strong>总店做"口碑入口"→ 新店做"规模出口"，双店互为犄角</p>
+      <p><strong>三通：</strong>会员通 · 积分通 · 储值通（美团收银多门店管理实现）</p>
+      <p><strong>一闭环：</strong>抖音内容引流 → 总店尝鲜 → 会员绑定 → 双店通用 → 复购裂变</p>
     </div>
   </div>
 </section>
 
 <!-- ===== 双店定位 ===== -->
-<section id="dual">
-  <div class="section-inner">
-    <div class="section-label">02 · DUAL STORE POSITIONING</div>
-    <h2 class="section-title">双店差异化定位</h2>
-    <p class="section-desc">两店相距仅3-5公里，同城武清，必须有清晰差异化才能避免"自己打自己"。总店守住经典客群，二店抢占升级消费。</p>
-    
-    <div class="card-grid card-grid-2">
-      <div class="card">
-        <div class="card-icon">🏛️</div>
-        <h3>总店 · 泉州路店 — "老味道根据地"</h3>
-        <p><strong>定位：</strong>武清鸽子品类口碑店，老顾客的食堂<br>
-        <strong>客群：</strong>周边居民、老客回头客、家庭聚餐<br>
-        <strong>场景：</strong>日常便餐、朋友小聚、家庭便饭<br>
-        <strong>菜式：</strong>经典鸽子菜保留全部，维持高性价比<br>
-        <strong>氛围：</strong>接地气、烟火气、老店信赖感</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">✨</div>
-        <h3>二店 · 熙和园店 — "鸽子体验旗舰"</h3>
-        <p><strong>定位：</strong>武清鸽子品类标杆店，商务宴请首选<br>
-        <strong>客群：</strong>商务宴请、家庭聚会、朋友聚餐、情侣约会<br>
-        <strong>场景：</strong>商务宴请、生日宴、家庭大聚会、打卡探店<br>
-        <strong>菜式：</strong>总店经典+二店限定（创新鸽子菜、位上菜、精致摆盘）<br>
-        <strong>氛围：</strong>600㎡两层空间，包房+大堂，轻奢中式风</p>
-      </div>
-    </div>
-    
-    <div style="margin-top:40px;">
-      <h3 style="font-family:'Noto Serif SC',serif;font-size:20px;color:var(--red-dark);margin-bottom:16px;">🍽️ 二店菜品差异化建议</h3>
-      <table class="plan-table">
-        <thead><tr><th style="width:25%">类型</th><th>内容</th><th style="width:25%">定位</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>总店经典必保留</strong></td>
-            <td>招牌鸽子系列、土老茂秘制鸽子汤、干锅鸽子、鸽子饭</td>
-            <td><span class="price-tag">老客必点，品质一致</span></td>
-          </tr>
-          <tr>
-            <td><strong>二店限定创新菜</strong></td>
-            <td>位上乳鸽（精致摆盘）、黑松露焗鸽、鸽子佛跳墙、鸽子刺身（高端线）</td>
-            <td><span class="price-tag">二店独有，提升客单价</span></td>
-          </tr>
-          <tr>
-            <td><strong>商务宴请套餐</strong></td>
-            <td>「大师臻选宴」¥688/席、「鸽子盛宴」¥888/席、「土老茂家宴」¥1288/席</td>
-            <td><span class="price-tag">包房主推，拉升人均</span></td>
-          </tr>
-          <tr>
-            <td><strong>外卖专属线</strong></td>
-            <td>鸽子便当套餐（鸽子+小菜+主食）¥38，鸽子汤外卖装¥58</td>
-            <td><span class="price-tag">双店同售，拓宽场景</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+<section class="section section-alt" id="dual">
+  <div class="container">
+    <div class="section-intro">✦ 02 · 双店定位</div>
+    <h2 class="section-title">总店+新店 · 差异化互补</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      总店和新店必须各有侧重，避免内耗，形成"一个品牌、两个场景、三类客群"的互补格局。
+    </p>
 
-<!-- ===== 会员打通 ===== -->
-<section id="member" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-label">03 · MEMBER SYSTEM</div>
-    <h2 class="section-title">美团收银 · 双店会员打通方案</h2>
-    <p class="section-desc">总店已在使用美团智能版收银系统，二店装修期间同步接入。通过美团收银的「多门店管理」功能，实现双店会员一体化运营。</p>
-    
-    <div class="strategy-steps">
-      <div class="strategy-step">
-        <h3>双店收银系统统一配置</h3>
-        <p>总店和二店使用同一美团智能版商家后台，在系统内创建两个门店（总店+二店），统一菜品库、统一价格体系（可单独设置各店价格）、统一库存管理。老板一个后台看两店营业数据，实时掌握双店经营状况。</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🏠</div>
+        <h3>总店 · 老店新做</h3>
+        <p><strong>定位：</strong>武清鸽子文化体验店 · 品牌原点</p>
+        <ul>
+          <li>保持4.4⭐口碑，不做大规模改动</li>
+          <li>承接"老顾客"+"抖音看来的新客"</li>
+          <li>翻新门头，强化"乾茂起·鸽子"品牌IP</li>
+          <li>升级美团收银系统至最新多门店版本</li>
+          <li>增设外带/外卖窗口（鸽子汤杯装化）</li>
+        </ul>
       </div>
-      
-      <div class="strategy-step">
-        <h3>「一卡双店」会员通</h3>
-        <p>会员在总店充值/储值，二店可直接消费；反之亦然。顾客只需注册一次会员，两店通用。美团收银后台自动记录每个会员在两店的消费频次、偏好菜品、消费金额，为精准营销提供数据支撑。</p>
-      </div>
-      
-      <div class="strategy-step">
-        <h3>双店积分互通体系</h3>
-        <p>设置统一积分规则：消费¥1=1积分，100积分=¥1元抵扣。两店消费积分累计共享。会员生日双店通用福利（生日券、免费鸽子汤一碗）。积分可在任意一家店兑换菜品或抵扣现金。</p>
-      </div>
-      
-      <div class="strategy-step">
-        <h3>双店营销活动协同</h3>
-        <p>美团收银后台支持一键创建双店通用的满减、折扣、秒杀活动。例如：<br>
-        - <strong>开业联动</strong>：二店开业期间，总店消费满100送二店50元新品尝鲜券<br>
-        - <strong>互导券</strong>：总店会员到二店消费享9折，二店新客送总店经典鸽子菜券<br>
-        - <strong>储值共享</strong>：充500元双店通用，充1000元送100元余额+双店通用</p>
-      </div>
-      
-      <div class="strategy-step">
-        <h3>数据看板：双店经营分析</h3>
-        <p>美团收银后台实时对比两店数据：<br>
-        - 各店日/周/月营收对比 · 各店翻台率对比<br>
-        - 各店热门菜品TOP10 · 各店客单价趋势<br>
-        - 双店会员活跃度对比 · 双店优惠券核销率<br>
-        老板通过手机端即可随时随地查看，数据驱动经营决策。</p>
+      <div class="card">
+        <div class="card-icon">🏗️</div>
+        <h3>二店 · 全新打造</h3>
+        <p><strong>定位：</strong>乾茂起旗舰店 · 商务宴请+家庭聚餐</p>
+        <ul>
+          <li>600㎡两层，设高端包房7-10间</li>
+          <li>一层散台+明档（鸽子汤现煲展示）</li>
+          <li>二层全包房（承接生日/商务/家宴）</li>
+          <li>中式新古典装修风格（与总店呼应）</li>
+          <li>门头突出"中国烹饪大师·土老茂"招牌</li>
+        </ul>
       </div>
     </div>
-    
-    <div class="highlight-box">
-      <h4>💡 建议：双店会员储值方案</h4>
-      <table class="plan-table">
-        <thead><tr><th>储值金额</th><th>赠送内容</th><th>适用场景</th></tr></thead>
-        <tbody>
-          <tr><td><strong>充200元</strong></td><td>送招牌鸽子汤1份（价值¥48）</td><td>新客入门，降低储值门槛</td></tr>
-          <tr><td><strong>充500元</strong></td><td>送100元余额（实得600元）+ 双店通用9折卡</td><td>主力方案，锁老客长期消费</td></tr>
-          <tr><td><strong>充1000元</strong></td><td>送200元余额（实得1200元）+ 双店通用8.8折卡 + 生日宴布置1次</td><td>高客单方案，适合常客/商务客</td></tr>
-          <tr><td><strong>充2000元</strong></td><td>送500元余额（实得2500元）+ 双店通用8.5折卡 + 包房优先预订权</td><td>VIP方案，锁定高价值客户</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
 
-<!-- ===== 线上运营 ===== -->
-<section id="online">
-  <div class="section-inner">
-    <div class="section-label">04 · ONLINE OPERATION</div>
-    <h2 class="section-title">线上运营策略</h2>
-    <p class="section-desc">结合美团智能版收银系统与美团点评平台，打造双店线上流量矩阵。</p>
-    
-    <div class="card-grid card-grid-2">
-      <div class="card">
-        <div class="card-icon">📱</div>
-        <h3>美团点评 · 老店优化</h3>
-        <p>
-          <strong>店铺装修：</strong>更新菜品图片，增加"中国烹饪大师·土老茂"标签，突出总店口碑<br>
-          <strong>评价管理：</strong>引导顾客写优质带图评价，每月目标新增20+条评价<br>
-          <strong>团购上线：</strong>鸽子双人餐¥158（原价¥198）、鸽子四人餐¥298（原价¥388）<br>
-          <strong>收藏打卡：</strong>到店收藏打卡送自制鸽子辣椒酱1瓶（成本约¥5）
-        </p>
+    <div class="strategy-block">
+      <h3>📌 双店客群分流逻辑</h3>
+      <div class="data-row" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 0;">
+        <div class="data-card" style="padding: 1.5rem 1rem;">
+          <div class="num" style="font-size:1.6rem;">👥</div>
+          <div class="label">附近居民/熟客</div>
+          <div class="sub">就近原则 · 哪近去哪</div>
+        </div>
+        <div class="data-card" style="padding: 1.5rem 1rem;">
+          <div class="num" style="font-size:1.6rem;">🎯</div>
+          <div class="label">商务宴请/聚餐</div>
+          <div class="sub">导流至二店（包房多）</div>
+        </div>
+        <div class="data-card" style="padding: 1.5rem 1rem;">
+          <div class="num" style="font-size:1.6rem;">📱</div>
+          <div class="label">抖音种草新客</div>
+          <div class="sub">先到总店尝鲜→再推二店</div>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-icon">🆕</div>
-        <h3>美团点评 · 新店基建</h3>
-        <p>
-          <strong>立即注册：</strong>二店装修期间就注册美团店铺，开始积累曝光<br>
-          <strong>装修风格：</strong>上传装修效果图、设计图，展示"在建中·敬请期待"<br>
-          <strong>提前上线团购：</strong>预售开业套餐，提前锁定第一批客源<br>
-          <strong>开业推广通：</strong>开业前7天开始投放，每天预算¥100-200，精准投武清区域
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-icon">📦</div>
-        <h3>美团外卖 · 双店同开</h3>
-        <p>
-          总店外卖保持正常运营，二店开业同步上线外卖。<br>
-          推出<strong>「鸽子便当」</strong>系列（¥38-¥58），主打周边写字楼午餐场景。<br>
-          双店外卖后台统一管理，根据配送范围自动分配订单至最近门店。<br>
-          美团收银系统自动接单+打印小票，无需人工盯屏。
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-icon">📊</div>
-        <h3>大众点评 · 双店联动</h3>
-        <p>
-          总店详情页增加二店引导入口："新店升级·熙和园店即将开业"<br>
-          二店详情页显示"总店4.4⭐·武清鸽子口碑店"增强信任<br>
-          统一上线双店通用代金券：¥90抵100（引流到店）<br>
-          双店打卡活动：两店各打卡1次，送价值¥88鸽子礼盒
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 开业活动 ===== -->
-<section id="opening" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-label">05 · OPENING CAMPAIGN</div>
-    <h2 class="section-title">二店开业全周期活动</h2>
-    <p class="section-desc">围绕"老店4.4⭐·新店旗舰升级"为核心卖点，设计从预热到引爆的完整开业节奏。</p>
-    
-    <h3 style="font-family:'Noto Serif SC',serif;font-size:20px;color:var(--red-dark);margin-bottom:20px;">📅 开业三阶段</h3>
-    
-    <div class="card-grid card-grid-3" style="margin-bottom:40px;">
-      <div class="card" style="border-top:4px solid var(--gold);">
-        <div class="card-icon">📣</div>
-        <h3>第一阶段 · 预热期（开业前15天）</h3>
-        <p>
-          - 抖音发布"大师新店装修日记"系列视频<br>
-          - 美团店铺上线"敬请期待"页面<br>
-          - 总店门口放置"二店即将开业·敬请期待"易拉宝<br>
-          - 总店会员短信/企微推送：老客新店优先体验邀请<br>
-          - 预售"开业限时储值卡"（充500送100，双店通用）
-        </p>
-      </div>
-      <div class="card" style="border-top:4px solid var(--red);">
-        <div class="card-icon">🎊</div>
-        <h3>第二阶段 · 引爆期（开业前3天+开业当天）</h3>
-        <p>
-          - 开业前3天：总店推出"携点评到店·抽新店免单券"活动<br>
-          - 开业当天：舞狮+剪彩，"土老茂"现场片鸽表演<br>
-          - 全场菜品8.8折（开业3天）<br>
-          - 到店收藏打卡送鸽子小玩偶1个（成本¥3，限量500个）<br>
-          - 充值活动：充500送100，充1000送200（双店通用）
-        </p>
-      </div>
-      <div class="card" style="border-top:4px solid var(--brown);">
-        <div class="card-icon">📈</div>
-        <h3>第三阶段 · 持续期（开业后30天）</h3>
-        <p>
-          - 每周一款"主厨推荐"特价鸽子菜（¥9.9引流）<br>
-          - 大众点评团购持续推广，双人餐¥168（原价¥228）<br>
-          - 双店互导活动：总店消费满150送二店50元券<br>
-          - 抖音征集"鸽子美食打卡"话题挑战<br>
-          - 建立会员群，每日一道鸽子菜科普+优惠推送
-        </p>
-      </div>
-    </div>
-    
-    <div class="highlight-box">
-      <h4>🎯 开业核心活动：「老带新·双店同庆」</h4>
-      <p style="font-size:14px;color:var(--text);line-height:1.8;margin-bottom:10px;">
-        <strong>活动规则：</strong>总店老客凭消费记录到二店，出示即可享<strong>菜品9折+赠送鸽子汤1份</strong>。<br>
-        二店新客到二店消费后，送<strong>总店经典鸽子菜免费券1张</strong>（限下次总店使用）。<br><br>
-        <strong>话术设计：</strong>"恭喜您成为熙和园店首批体验官！凭此券去总店，土老茂请您吃经典招牌菜。"<br>
-        — 让顾客觉得"赚了"，同时引导二店→总店的逆向流量。
+      <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-light);">
+        💡 <strong>关键动作：</strong>两店统一菜单定价，出品标准一致。总店做"小而精"（鸽子专门），二店做"全而深"（鸽子+私房菜+包房宴席）
       </p>
     </div>
   </div>
 </section>
 
-<!-- ===== 抖音策略 ===== -->
-<section id="douyin">
-  <div class="section-inner">
-    <div class="section-label">06 · DOUYIN STRATEGY</div>
-    <h2 class="section-title">抖音IP · "土老茂"内容矩阵</h2>
-    <p class="section-desc">老板"土老茂"本身就是中国烹饪大师，这是最大的差异化IP。结合抖音打造"武清鸽子王"人设，从0到1建立本地美食KOL影响力。</p>
-    
-    <div class="card-grid card-grid-4">
-      <div class="card" style="text-align:center;">
-        <div class="card-icon" style="font-size:48px;">👨‍🍳</div>
-        <h3>人设定位</h3>
-        <p>"武清土老茂 · 做了30年鸽子的倔老头"<br>朴实、手艺人、匠人精神</p>
-      </div>
-      <div class="card" style="text-align:center;">
-        <div class="card-icon" style="font-size:48px;">🎬</div>
-        <h3>内容方向</h3>
-        <p>① 鸽子菜制作过程<br>② 新店装修日记<br>③ 老店日常烟火气</p>
-      </div>
-      <div class="card" style="text-align:center;">
-        <div class="card-icon" style="font-size:48px;">💰</div>
-        <h3>投流策略</h3>
-        <p>开业期间每天¥100-200 DOU+<br>定向武清+天津<br>视频挂团购/店铺链接</p>
-      </div>
-      <div class="card" style="text-align:center;">
-        <div class="card-icon" style="font-size:48px;">🏆</div>
-        <h3>话题挑战</h3>
-        <p>#武清最好吃的鸽子<br>#土老茂鸽子馆<br>#天津鸽子哪家强</p>
-      </div>
-    </div>
-    
-    <h3 style="font-family:'Noto Serif SC',serif;font-size:20px;color:var(--red-dark);margin:40px 0 20px;">📱 抖音内容排期</h3>
-    <table class="plan-table">
-      <thead><tr><th>阶段</th><th>内容方向</th><th>发布频率</th><th>目标</th></tr></thead>
-      <tbody>
-        <tr><td><strong>装修期</strong></td><td>"土老茂的鸽子馆装修日记"系列：选材、设计、装修vlog</td><td>每周3条</td><td>积累关注，期待值拉满</td></tr>
-        <tr><td><strong>开业前7天</strong></td><td>"大师教你做鸽子"系列：展示烹饪大师手艺，引发馋虫</td><td>每天1条</td><td>预热引流，团购预售</td></tr>
-        <tr><td><strong>开业日</strong></td><td>开业盛况直播+视频：舞狮、切乳鸽、顾客排队</td><td>直播2h+视频2条</td><td>引爆热度，线下到店</td></tr>
-        <tr><td><strong>开业后</strong></td><td>顾客真实评价、招牌菜特写、后厨日常、老店故事</td><td>每周3-4条</td><td>持续曝光，沉淀口碑</td></tr>
-      </tbody>
-    </table>
-    
-    <div class="highlight-box" style="margin-top:30px;">
-      <h4>🎬 三条"必火"视频脚本建议</h4>
-      <ul>
-        <li><strong>《干了30年鸽子，我开新店了》</strong> — 土老茂出镜，从年轻时学厨讲到今天开二店，情感线拉满，天然有传播力</li>
-        <li><strong>《新店装修，这块木头我跑了三趟木材市场》</strong> — 展示"匠人"对细节的执着，适合装修期发布</li>
-        <li><strong>《武清人吃鸽子，都来这两家》</strong> — 双店同框出镜，总店吃烟火气，二店吃精致，引导双店打卡</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 执行排期 ===== -->
-<section id="schedule" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-label">07 · EXECUTION TIMELINE</div>
-    <h2 class="section-title">执行排期表 · 倒计时60天</h2>
-    <p class="section-desc">二店刚开工装修，按60天工期倒推，从装修到开业全流程动作拆解。</p>
-    
-    <table class="plan-table">
-      <thead><tr><th>时间节点</th><th>动作事项</th><th>负责人</th></tr></thead>
-      <tbody>
-        <tr><td><strong>装修期<br>D-60~D-30</strong></td><td>① 二店装修施工同步进行<br>② 注册美团店铺，上传效果图<br>③ 抖音开始发"装修日记"<br>④ 总店门口放新店预告易拉宝<br>⑤ 美团收银系统双店后台配置</td><td>老板/装修队<br>苏苏（线上）<br>土老茂（抖音）</td></tr>
-        <tr><td><strong>装修收尾<br>D-30~D-15</strong></td><td>① 二店软装进场，设备采购<br>② 人员招聘培训（服务员8-10人）<br>③ 菜单定稿+菜品定价<br>④ 美团店铺团购套餐上线预售<br>⑤ 抖音"大师教你做鸽子"系列发布<br>⑥ 双店收银系统联调测试</td><td>老板/店长<br>厨师长<br>苏苏（线上）</td></tr>
-        <tr><td><strong>试营业<br>D-15~D-3</strong></td><td>① 邀请总店老客免费试吃（每日限30位）<br>② 内部试菜，调整菜品口味<br>③ 美团推广通开始投放<br>④ 双店会员储值活动预热<br>⑤ 抖音发布试营业实拍视频<br>⑥ 开业物料制作（菜单、立牌、台卡）</td><td>全员</td></tr>
-        <tr><td><strong>开业冲刺<br>D-3~D-Day</strong></td><td>① 总店"抽新店免单券"活动启动<br>② 开业前3天抖音密集发布<br>③ 大众点评推广通加量<br>④ 美团外卖双店同步上线<br>⑤ 开业当天：舞狮+片鸽表演<br>⑥ 开业活动正式开启（8.8折3天）</td><td>全员</td></tr>
-        <tr><td><strong>开业后稳定期<br>D+1~D+30</strong></td><td>① 每周特价鸽子菜引流<br>② 双店互导活动持续执行<br>③ 会员群建立+每日维护<br>④ 抖音持续更新，每周3-4条<br>⑤ 双店经营数据复盘（美团后台）<br>⑥ 调整优化运营策略</td><td>店长+线上运营</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ===== 预算预估 ===== -->
-<section id="budget">
-  <div class="section-inner">
-    <div class="section-label">08 · BUDGET ESTIMATE</div>
-    <h2 class="section-title">开业推广预算预估</h2>
-    <p class="section-desc">装修费用不计入本预算，以下为开业前后线上推广及活动物料费用。</p>
-    
-    <table class="plan-table">
-      <thead><tr><th>项目</th><th>费用</th><th>说明</th></tr></thead>
-      <tbody>
-        <tr><td>美团推广通（开业前7天+开业后15天）</td><td><span class="price-tag">¥3,000-5,000</span></td><td>日均¥150-250，精准投武清区域</td></tr>
-        <tr><td>大众点评推广通</td><td><span class="price-tag">¥2,000-3,000</span></td><td>开业前后各7天投放</td></tr>
-        <tr><td>DOU+投流</td><td><span class="price-tag">¥2,000-3,000</span></td><td>开业前后20条视频每条投¥100-150</td></tr>
-        <tr><td>开业物料（易拉宝/台卡/海报/菜单/贴纸）</td><td><span class="price-tag">¥1,500-2,000</span></td><td>双店各一套，含设计费</td></tr>
-        <tr><td>赠品（鸽子玩偶/辣椒酱/小礼品）</td><td><span class="price-tag">¥1,500-2,000</span></td><td>收藏打卡赠品，开业3天用</td></tr>
-        <tr><td>开业舞狮+剪彩</td><td><span class="price-tag">¥2,000-3,000</span></td><td>可选，提升仪式感</td></tr>
-        <tr><td><strong>合计预算</strong></td><td><span class="price-tag" style="background:var(--red);color:#fff;font-size:16px;padding:6px 20px;">¥12,000-18,000</span></td><td>可根据实际情况灵活调整</td></tr>
-      </tbody>
-    </table>
-    
-    <div class="highlight-box" style="margin-top:40px;">
-      <h4>📊 预期ROI</h4>
-      <ul>
-        <li><strong>开业30天目标营收：</strong>总店¥15-20万 + 二店¥20-30万 = <strong>合计¥35-50万</strong></li>
-        <li><strong>新增双店会员：</strong>300-500人（开业储值活动推动）</li>
-        <li><strong>抖音粉丝增长：</strong>从200→2000+（10倍增长）</li>
-        <li><strong>美团评价积累：</strong>二店开业首月积累50+条优质评价</li>
-        <li><strong>推广投入产出比：</strong>约1:20~1:30（¥1.5万推广带来¥35万+营收）</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 一句话总结 ===== -->
-<section style="background:linear-gradient(135deg, var(--red-dark), var(--red));color:#fff;text-align:center;">
-  <div class="section-inner">
-    <div class="section-divider" style="background:linear-gradient(90deg, var(--gold-light), var(--gold));"></div>
-    <h2 class="section-title" style="color:var(--gold-light);">一句话总结</h2>
-    <p style="font-size:clamp(18px,3vw,28px);line-height:1.6;font-weight:300;max-width:700px;margin:0 auto;">
-      <strong style="color:var(--gold);font-family:'Noto Serif SC',serif;">总店守住经典口碑</strong>，<br>
-      <strong style="color:var(--gold);font-family:'Noto Serif SC',serif;">二店承载升级野心</strong>，<br>
-      美团收银<strong style="color:#fff;">一卡双店</strong>打通会员体系，<br>
-      抖音IP<strong style="color:#fff;">"土老茂"</strong>全域赋能，<br>
-      让武清人吃鸽子，<strong style="color:var(--gold-light);">只认乾茂起</strong> 🕊️
+<!-- ===== 会员打通 ===== -->
+<section class="section" id="member">
+  <div class="container">
+    <div class="section-intro">✦ 03 · 会员体系</div>
+    <h2 class="section-title">双店会员打通 · 一卡通用</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      核心目标：顾客在总店办卡，到二店能用；在二店消费攒的积分，回总店也能兑。<br>
+      美团智能版收银系统天生支持"多门店会员通"，这是实现双店联动的技术底座。
     </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">💳</div>
+        <h3>会员体系设计</h3>
+        <ul>
+          <li><strong>统一会员池：</strong>两店共享会员库，一个手机号=一个会员</li>
+          <li><strong>统一储值通：</strong>充值的钱两店都能花，余额实时同步</li>
+          <li><strong>统一积分通：</strong>消费1元积1分，两店通用兑换</li>
+          <li><strong>统一等级制：</strong>银卡（年消费500）→ 金卡（2000）→ 钻石（5000）</li>
+          <li><strong>等级权益：</strong>金卡9折、钻石8.5折、生日送鸽蛋礼盒</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>美团收银实现方案</h3>
+        <ul>
+          <li><strong>多门店管理：</strong>总店+二店设为同一品牌下不同门店</li>
+          <li><strong>会员中心：</strong>后台统一管理会员数据、储值、积分</li>
+          <li><strong>扫码点餐：</strong>两店独立菜单但共享会员体系</li>
+          <li><strong>开卡流程：</strong>顾客扫码→注册会员→储值/领券→双店通用</li>
+          <li><strong>数据看板：</strong>实时查看双店经营对比、会员活跃度</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="strategy-block">
+      <h3>🔐 储值锁客方案（分阶段）</h3>
+      <table class="price-table">
+        <tr>
+          <th>阶段</th><th>储值方案</th><th>锁定逻辑</th><th>适用</th>
+        </tr>
+        <tr>
+          <td>🎯 开业冲刺</td>
+          <td><strong class="price">充100送30</strong> + 鸽子汤1份</td>
+          <td>首次消费即锁客，双店通用</td>
+          <td>新店开业3天</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>⭐ 长期锁客</td>
+          <td><strong class="price">充300送80</strong> + 金卡资格</td>
+          <td>锁定深度消费，金卡9折吸引复购</td>
+          <td>日常运营</td>
+        </tr>
+        <tr>
+          <td>💎 大客方案</td>
+          <td><strong class="price">充1000送300</strong> + 钻石卡+生日宴权益</td>
+          <td>锁定商务宴请/家庭聚餐大客</td>
+          <td>熟客定向推</td>
+        </tr>
+        <tr>
+          <td>📱 抖音专享</td>
+          <td><strong class="price">团购券99抵150</strong>（限新客首单）</td>
+          <td>种草→到店→转化会员</td>
+          <td>抖音引流期</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title"><span class="icon">🔄</span> 总店老会员迁移方案</div>
+      <ul>
+        <li>总店现有老顾客，在美团收银后台一键升级为"双店通用会员"</li>
+        <li>老卡余额自动同步到新店系统，两店通用</li>
+        <li>老会员到店消费时，对客建议："您的卡现在熙和园新店也能用了，离您家更近！"</li>
+        <li>给老会员发短信/企微通知：「乾茂起新店开业 · 您的会员卡已升级双店通用，到店送鸽蛋伴手礼」</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="signature">策划：苏苏</div>
-  <p>乾茂起鸽子馆 · 双店联动全案运营方案</p>
-  <p style="margin-top:8px;font-size:12px;">结合美团智能版收银系统 · 2026年7月</p>
-</footer>
+<!-- ===== 美团收银系统 ===== -->
+<section class="section section-alt" id="pos">
+  <div class="container">
+    <div class="section-intro">✦ 04 · 收银系统</div>
+    <h2 class="section-title">美团智能版收银 · 双店管理</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      总店已用美团智能版收银，二店同步配备，实现数据互通、统一管理。
+    </p>
 
-<script>
-  // 导航滚动高亮
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
-  
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-      const top = section.offsetTop - 120;
-      if (window.scrollY >= top) current = section.id;
-    });
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-    });
-  });
-  
-  // 平滑滚动
-  navLinks.forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-</script>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>多门店管理后台</h3>
+        <ul>
+          <li>一个账号管理两店——总览双店营收/订单/客流</li>
+          <li>独立收银独立核算——各店财务数据互不干扰</li>
+          <li>统一菜品库——两店可设置独立菜单也可共享</li>
+          <li>库存管理——鸽子的采购/消耗双店联动调配</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>扫码点餐 + 会员自动识别</h3>
+        <ul>
+          <li>顾客扫码→自动识别是否会员→展示专属权益</li>
+          <li>非会员→引导一键注册→储值/领券</li>
+          <li>二店开业后→总店老会员到二店扫码→自动显示"欢迎老会员！"</li>
+          <li>支持包房独立码→包房客人点餐+呼叫服务</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>数据决策能力</h3>
+        <ul>
+          <li>日/周/月经营报表——营收对比、菜品排名</li>
+          <li>会员画像——消费频次、偏好菜品、客单价</li>
+          <li>双店交叉分析——哪些顾客两店都去过</li>
+          <li>营销效果评估——储值转化率、券核销率</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>美团生态打通</h3>
+        <ul>
+          <li>大众点评评价管理——两店独立页面，统一品牌</li>
+          <li>美团外卖一键上线——二店上线外卖</li>
+          <li>团购核销——抖音/点评券统一核销</li>
+          <li>经营评分监控——两店评分实时看</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>🎯 收银系统配置清单（二店开业前完成）</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div>
+          <p style="font-weight:600;color:var(--gold);margin-bottom:0.5rem;">硬件</p>
+          <ul>
+            <li>智能收银机 × 3台（前台×2+包房区×1）</li>
+            <li>后厨打印机 × 3台（热菜/凉菜/明档）</li>
+            <li>扫码枪 × 2把</li>
+            <li>钱箱 × 2个</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-weight:600;color:var(--gold);margin-bottom:0.5rem;">软件配置</p>
+          <ul>
+            <li>多门店管理权限开通</li>
+            <li>双店会员数据合并</li>
+            <li>扫码点餐菜单搭建</li>
+            <li>抖音团购核销对接</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 抖音IP ===== -->
+<section class="section" id="douyin">
+  <div class="container">
+    <div class="section-intro">✦ 05 · 抖音IP赋能</div>
+    <h2 class="section-title">土老茂 · 中国烹饪大师的抖音打法</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      老板"土老茂"本身就是中国烹饪大师，已有抖音账号和内容基础。
+      这是乾茂起最核心的竞争壁垒——别的店可以复制菜品，但复制不了"大师本人"。
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <h3>内容矩阵策略</h3>
+        <ul>
+          <li><strong>人设：</strong>"中国烹饪大师·土老茂"——不玩套路，只讲真功夫</li>
+          <li><strong>内容线一：</strong>鸽子料理全流程——从选材到上桌，大师亲自操刀</li>
+          <li><strong>内容线二：</strong>老店4.4⭐的秘密——大师的经营哲学/匠心故事</li>
+          <li><strong>内容线三：</strong>新店装修日记——600㎡新店从0到1的建造过程</li>
+          <li><strong>内容线四：</strong>武清美食探店——大师带吃武清（跨界合作）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>新店开业造势计划</h3>
+        <ul>
+          <li><strong>倒计时30天：</strong>发布"新店装修vlog"系列（每周3条）</li>
+          <li><strong>倒计时7天：</strong>发起"武清鸽子王挑战赛"——找本地达人探店总店</li>
+          <li><strong>开业当天：</strong>直播"600㎡新店开锅仪式"——大师现场煲第一锅鸽子汤</li>
+          <li><strong>开业首周：</strong>邀请武清本地抖音达人集中探店（10-15位）</li>
+          <li><strong>持续运营：</strong>每周2-3条内容，保持账号活跃度</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="strategy-block">
+      <h3>📱 抖音团购+双店通用策略</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+        <div>
+          <p style="font-weight:600;color:var(--brown);margin-bottom:0.5rem;">开业引流团购</p>
+          <ul>
+            <li><strong>9.9元鸽子汤尝鲜券</strong>（两店通用）</li>
+            <li><strong>99元双人餐</strong>（原价180，两店通用）</li>
+            <li><strong>198元四人鸽子宴</strong>（原价380）</li>
+            <li>限新客首单，核销时引导注册会员</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-weight:600;color:var(--brown);margin-bottom:0.5rem;">核销转化关键</p>
+          <ul>
+            <li>核销时店员必说一句："您这券两店都能用"</li>
+            <li>核销后引导储值："今天充100送30，比团购还划算"</li>
+            <li>抖音团购用户→加企微→发双店地址→锁客</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      "一位中国烹饪大师，一辈子就守着这一锅鸽子汤。武清有两家店，老店在泉州路欢迎老友，新店在熙和园恭候新朋——来，我亲自给您盛一碗。"
+      <br>—— 土老茂的品牌Slogan
+    </div>
+  </div>
+</section>
+
+<!-- ===== 产品策略 ===== -->
+<section class="section section-alt" id="menu">
+  <div class="container">
+    <div class="section-intro">✦ 06 · 产品策略</div>
+    <h2 class="section-title">鸽子为核心 · 双店差异化菜单</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      鸽子是灵魂，两店统一核心出品标准，同时根据各店定位做差异化延伸。
+    </p>
+
+    <div class="compare-grid">
+      <div class="compare-card store-a">
+        <div class="store-label">🏠 总店菜单</div>
+        <div class="store-sub">小而精 · 鸽子专门店</div>
+        <ul>
+          <li>🧡 招牌鸽子汤（必点）—— ¥78/例</li>
+          <li>🧡 脆皮乳鸽 —— ¥58/只</li>
+          <li>🧡 鸽蛋蒸水蛋（儿童必点）—— ¥28</li>
+          <li>🧡 鸽杂煲 —— ¥48</li>
+          <li>🧡 手撕鸽肉拌面 —— ¥38</li>
+          <li>🧡 鸽汤小馄饨（外带窗口）—— ¥22</li>
+          <li>配菜6-8道 · 人均¥80-100</li>
+        </ul>
+      </div>
+      <div class="compare-card store-b">
+        <div class="store-label">🏗️ 二店菜单</div>
+        <div class="store-sub">全而深 · 鸽子宴+私房菜</div>
+        <ul>
+          <li>🧡 全鸽宴套餐（¥388-688/套）—— 适合4-8人</li>
+          <li>🧡 招牌鸽子汤（同总店标准）—— ¥78</li>
+          <li>🧡 脆皮乳鸽/盐焗鸽/茶熏鸽（三种口味）</li>
+          <li>🧡 私房菜系列（大师拿手菜）—— 约15道</li>
+          <li>🧡 包房宴席（¥888-1688/桌）—— 含鸽子主题</li>
+          <li>🧡 鸽汤烫菜（冬季火锅变体）—— 冬季主推</li>
+          <li>全菜单约60道 · 人均¥90-120</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title"><span class="icon">🍳</span> 美团收银系统助力产品管理</div>
+      <ul>
+        <li>统一菜品库：两店核心菜品保持一致，新增/调整一店同步</li>
+        <li>菜品销售排行：后台自动分析两店各自TOP10，指导备货</li>
+        <li>时段菜品管理：鸽子汤分"午市/晚市"不同备货量，减少损耗</li>
+        <li>库存预警：鸽子/鸽蛋/辅料低于安全库存自动提醒</li>
+        <li>后厨KDS：订单自动分单到对应档口（煲汤/热菜/凉菜/明档）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 执行节奏 ===== -->
+<section class="section" id="plan">
+  <div class="container">
+    <div class="section-intro">✦ 07 · 执行节奏</div>
+    <h2 class="section-title">双店联动推进时间表</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      二店装修周期约2-3个月，分阶段推进，确保"开业即火爆"。
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="phase">第一阶段 · 筹备期（装修第1-2个月）</div>
+        <h4>🏗️ 装修+系统同步</h4>
+        <ul>
+          <li>二店装修施工，同步铺设美团收银系统布线</li>
+          <li>总店收银系统升级至最新版本（多门店管理）</li>
+          <li>双店会员数据合并：老会员导入统一会员池</li>
+          <li>菜品菜单同步：统一定价、统一出品标准</li>
+          <li>抖音内容启动：每周发布"新店装修日记"vlog</li>
+          <li>员工招聘培训：从总店调1-2名老员工带新团队</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="phase">第二阶段 · 预热期（开业前30天）</div>
+        <h4>📢 蓄水造势</h4>
+        <ul>
+          <li>抖音开始倒计时系列："土老茂喊你来喝鸽子汤"</li>
+          <li>总店铺设宣传物料：新店地址+双店会员升级通知</li>
+          <li>企微老客群发布新店开业预告+储值福利提前购</li>
+          <li>大众点评新店页面搭建（上传装修效果图）</li>
+          <li>联系武清本地抖音达人（10-15位）预约定档期</li>
+          <li>总店推出"双店通用储值卡"提前开售</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="phase">第三阶段 · 爆破期（开业当周）</div>
+        <h4>🔥 开业3天冲刺</h4>
+        <ul>
+          <li>开业当天抖音直播"开锅仪式"——现场送100份鸽子汤</li>
+          <li>开业3天：充100送30 + 到店送鸽蛋伴手礼</li>
+          <li>抖音达人集中探店（10-15位）——同步发视频</li>
+          <li>大众点评：引导到店顾客写好评（收藏打卡送饮料）</li>
+          <li>总店同步活动：凭新店消费记录到总店享8折（互相导流）</li>
+          <li>企微/短信通知总店老会员：新店开业·凭会员卡送鸽子汤1份</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="phase">第四阶段 · 稳定期（开业第2-4周）</div>
+        <h4>📈 常态化运营</h4>
+        <ul>
+          <li>双店运营数据监控：美团收银后台看两店对比</li>
+          <li>抖音内容持续：每周2-3条（大师烹饪+食客好评）</li>
+          <li>针对两店都消费过的顾客推送"双店VIP"权益</li>
+          <li>大众点评评分维护：及时回复评价，差评30分钟内响应</li>
+          <li>外卖上线二店（美团外卖），配送覆盖武清全区</li>
+          <li>周中低谷时段：推"鸽子汤下午茶"杯装外带（¥29/杯）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 预算 ===== -->
+<section class="section section-alt" id="budget">
+  <div class="container">
+    <div class="section-intro">✦ 08 · 投入预算</div>
+    <h2 class="section-title">营销费用预估</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      以下为开业营销推广阶段的费用预算（不含装修和硬件采购）。
+    </p>
+
+    <table class="price-table">
+      <tr>
+        <th>项目</th><th>明细</th><th style="text-align:right;">预估费用</th>
+      </tr>
+      <tr>
+        <td><strong>抖音推广</strong></td>
+        <td>本地达人探店（10-15位）<br>抖加投放开业视频</td>
+        <td class="price" style="text-align:right;">¥15,000-20,000</td>
+      </tr>
+      <tr>
+        <td><strong>团购补贴</strong></td>
+        <td>开业团购9.9元鸽子汤/99元双人餐<br>预计核销500单，每单补贴约¥30</td>
+        <td class="price" style="text-align:right;">¥15,000</td>
+      </tr>
+      <tr>
+        <td><strong>储值赠礼</strong></td>
+        <td>充100送30活动赠品成本<br>开业期间预计储值200单</td>
+        <td class="price" style="text-align:right;">¥6,000</td>
+      </tr>
+      <tr>
+        <td><strong>物料制作</strong></td>
+        <td>门头/立牌/菜单/台卡/传单<br>两店统一视觉物料</td>
+        <td class="price" style="text-align:right;">¥5,000-8,000</td>
+      </tr>
+      <tr>
+        <td><strong>开业活动</strong></td>
+        <td>开锅仪式/舞狮/到店礼品<br>鸽蛋伴手礼、开业鲜花等</td>
+        <td class="price" style="text-align:right;">¥5,000</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>总计</strong></td>
+        <td>开业营销总预算</td>
+        <td class="price" style="text-align:right;"><strong>¥46,000-54,000</strong></td>
+      </tr>
+    </table>
+
+    <div class="strategy-block">
+      <h3>📊 预期ROI</h3>
+      <div class="data-row" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 0;">
+        <div class="data-card" style="padding: 1.2rem 0.8rem;">
+          <div class="num" style="font-size:1.8rem;">500+</div>
+          <div class="label">开业首周到店</div>
+        </div>
+        <div class="data-card" style="padding: 1.2rem 0.8rem;">
+          <div class="num" style="font-size:1.8rem;">200+</div>
+          <div class="label">新增储值会员</div>
+        </div>
+        <div class="data-card" style="padding: 1.2rem 0.8rem;">
+          <div class="num" style="font-size:1.8rem;">¥15万+</div>
+          <div class="label">首月储值回笼</div>
+        </div>
+        <div class="data-card" style="padding: 1.2rem 0.8rem;">
+          <div class="num" style="font-size:1.8rem;">1:3+</div>
+          <div class="label">营销ROI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 总结 ===== -->
+<section class="section section-dark" style="padding:4rem 0 3rem;">
+  <div class="container text-center">
+    <div class="section-intro">✦ 总结</div>
+    <h2 class="section-title" style="text-align:center;">乾茂起 · 双店联动六字诀</h2>
+    <div class="section-divider" style="margin:1.5rem auto;"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:1rem;max-width:800px;margin:0 auto;">
+      <div style="background:rgba(200,145,62,0.12);border-radius:12px;padding:1.5rem 1rem;text-align:center;">
+        <div style="font-family:'Noto Serif SC',serif;font-size:2rem;color:var(--gold);font-weight:900;">壹</div>
+        <div style="font-size:0.9rem;color:var(--amber-light);margin-top:0.5rem;">老店稳口碑</div>
+      </div>
+      <div style="background:rgba(200,145,62,0.12);border-radius:12px;padding:1.5rem 1rem;text-align:center;">
+        <div style="font-family:'Noto Serif SC',serif;font-size:2rem;color:var(--gold);font-weight:900;">贰</div>
+        <div style="font-size:0.9rem;color:var(--amber-light);margin-top:0.5rem;">新店冲规模</div>
+      </div>
+      <div style="background:rgba(200,145,62,0.12);border-radius:12px;padding:1.5rem 1rem;text-align:center;">
+        <div style="font-family:'Noto Serif SC',serif;font-size:2rem;color:var(--gold);font-weight:900;">叁</div>
+        <div style="font-size:0.9rem;color:var(--amber-light);margin-top:0.5rem;">会员双店通</div>
+      </div>
+      <div style="background:rgba(200,145,62,0.12);border-radius:12px;padding:1.5rem 1rem;text-align:center;">
+        <div style="font-family:'Noto Serif SC',serif;font-size:2rem;color:var(--gold);font-weight:900;">肆</div>
+        <div style="font-size:0.9rem;color:var(--amber-light);margin-top:0.5rem;">收银数据通</div>
+      </div>
+      <div style="background:rgba(200,145,62,0.12);border-radius:12px;padding:1.5rem 1rem;text-align:center;">
+        <div style="font-family:'Noto Serif SC',serif;font-size:2rem;color:var(--gold);font-weight:900;">伍</div>
+        <div style="font-size:0.9rem;color:var(--amber-light);margin-top:0.5rem;">抖音大师IP</div>
+      </div>
+      <div style="background:rgba(200,145,62,0.12);border-radius:12px;padding:1.5rem 1rem;text-align:center;">
+        <div style="font-family:'Noto Serif SC',serif;font-size:2rem;color:var(--gold);font-weight:900;">陆</div>
+        <div style="font-size:0.9rem;color:var(--amber-light);margin-top:0.5rem;">鸽子定乾坤</div>
+      </div>
+    </div>
+    <div class="quote" style="margin:2rem auto 0;max-width:700px;border-left-color:var(--gold);color:var(--gold-light);">
+      老店在泉州路，新店在熙和园——<br>
+      一张卡通用，一只鸽子两处香。<br>
+      策划：苏苏
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p>本方案由 <strong>苏苏</strong> 为乾茂起鸽子馆定制策划</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;">结合美团智能版收银系统 · 双店会员打通 · 抖音IP赋能</p>
+</footer>
 
 </body>
 </html>
